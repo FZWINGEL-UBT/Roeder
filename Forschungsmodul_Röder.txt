@@ -1,0 +1,26 @@
+- Automatisierte messung : 1 Basytec mit software für zyklierung; 1 Zahner remote control einheit: Befehle vom Basytec annehmen über CAN -> verarbeiten -> an Zahner weitterreichen für messung; Zahner Messeinheit
+- Zahner remote control einheit selbst entwickelt: Python skript, was display bedientasten und can abfragt -> steuerung über can oder tasten, befehle von can annehmen und aufbereiten, damit Zahner damit arbeiten kann -> EIS starten -> Rückmeldung abwarten, dass abgeschlossen ist -> Sendet über can information an Baytec -> Basytec macht weiter
+- wenn eis messung läuft wird kanal physisch von basytec getrennt -> keine infos zur basytec
+- Multiplexer macht umschaltung und wird von control einheit gesteuert -> kanal wird freigeschalten und messung gestartet
+- Multiplexer hat 8 kanäle, jede control einheit steuert 8 kanäle einzeln, nie 2 auf einmal -> Zahner wird auf einen kanal geschalten -> Nie 2 kanäle gleichzeitig schalten
+- Kommunikation mit Zahner über TCP/IP 
+- Zahner über USB an pc angeschlossen -> dort läuft zahner software, die das gerät steuert -> kann über software oder mit thales remote befehle gesteuert -> thales remote wird benutzt
+- thales_handler.py interessant (kommunikation mit Thales/Zahner)
+- Zu machen: messergebnisse von zahner auslesen und verarbeiten
+- zahner_Wartung.py: Messung starten für einen kanal, aber kanal noch nicht freigeschalten (output menü?), json datei Testplan, speicherOrt muss physich am pc vorhanden sein
+- output menü: GUI, relais schalten
+- Klasse thales_handler wird auch von originalem dev verwendet -> nicht direkt vorhandene funktionen verändern vor absprache mit ihm
+- Testen: Nicht errste versuche auf kontrolleinheit, sondern PC mit Thales software (Teil für ansteuerung der wartung) -> wenn funktioniert graphische anzeige für display  lcd. befehle get_event für tastendruck 
+- LCD um aktuellen status anzuzeigen 4 zeilen 20 zeichen
+- links zurück rechts cancel mitte select oben oben unten unten Tasten
+
+
+- Forschungsfrage im zentrum -> hypothese (Messabweichung verschiedene Kanäle, verringerung durch Validierung, etc) -> mit echten Zellen ausprobieren, Bewusst fehler einbauen (detektieren?)
+- Feste Termine (15) 
+- Thales remote doku, thales remote auf github mit beispielen
+
+- Sicherheitsunterweisung, Einführungspresentation nach ein paar Wochen
+- Freischaltung für Code
+
+- manuelle oder automatische wartung
+
